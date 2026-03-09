@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP EARN PRO - PREMIUM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #FFD700; --bg: #050505; --card: #121212; --neon: #00f2ff; --glass: rgba(255, 255, 255, 0.05); }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg); color: white; overflow-x: hidden; }
+        .hidden { display: none !important; }
+        .digital-font { font-family: 'Orbitron', sans-serif; }
+        
+        /* Loader */
+        #intro { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: 0.5s; }
+        .loader { width: 50px; height: 50px; border: 3px solid #111; border-top: 3px solid var(--gold); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Auth UI */
+        .auth-box { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .card { background: var(--card); padding: 35px 25px; border-radius: 20px; border: 1px solid #222; width: 90%; max-width: 400px; text-align: center; border-top: 4px solid var(--gold); }
+        .input-group { position: relative; margin-bottom: 15px; }
+        .input-group i { position: absolute; left: 15px; top: 15px; color: var(--gold); }
+        .input-group input { width: 100%; padding: 14px 15px 14px 45px; background: #000; border: 1px solid #333; border-radius: 10px; color: white; outline: none; }
+        .btn-main { width: 100%; padding: 14px; background: linear-gradient(135deg, var(--gold), #b8860b); border: none; border-radius: 10px; color: #000; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-main:active { transform: scale(0.95); }
+
+        /* Dashboard */
+        .header { padding: 15px 20px; background: #000; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
+        .bal-card { margin: 20px; padding: 25px; background: linear-gradient(145deg, #111, #000); border-radius: 20px; border: 1px solid #222; text-align: center; }
+        
+        /* Premium VIP Grid */
+        #vipGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 20px 100px; }
+        .vip-card { background: var(--glass); border: 1px solid rgba(255, 215, 0, 0.3); padding: 15px; border-radius: 15px; text-align: center; backdrop-filter: blur(10px); }
+        .vip-card h4 { color: var(--gold); margin-bottom: 5px; font-size: 16px; }
+        .vip-card p { font-size: 10px; color: #bbb; margin-bottom: 10px; line-height: 1.4; }
+        .vip-btn { padding: 8px; font-size: 11px; border-radius: 8px; }
+
+        .support-box { margin: 10px 20px; padding: 15px; background: rgba(0, 242, 255, 0.1); border: 1px solid var(--neon); border-radius: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .task-item { background: #111; border: 1px solid #222; padding: 15px; border-radius: 15px; display: flex; align-items: center; justify-content: space-between; margin: 0 20px 10px; }
+        
+        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: #000; display: flex; justify-content: space-around; padding: 12px 0; border-top: 1px solid #222; z-index: 2000; }
+        .nav-item { color: #555; text-align: center; cursor: pointer; font-size: 10px; }
+        .nav-item.active { color: var(--gold); }
+
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .popup { background: #0d0d0d; border: 1px solid var(--gold); border-radius: 15px; padding: 25px; text-align: center; width: 100%; max-width: 350px; }
+    </style>
+</head>
+<body>
+
+    <div id="intro">
+        <div class="loader"></div>
+        <h3 class="digital-font" style="color:var(--gold); margin-top:15px;">VIP EARN PRO</h3>
+    </div>
+
+    <div id="loginPage" class="auth-box hidden">
+        <div class="card">
+            <h2 class="digital-font" style="color:var(--gold); margin-bottom:20px;">LOGIN</h2>
+            <div class="input-group"><i class="fas fa-phone"></i><input type="number" id="lPhone" placeholder="Phone Number"></div>
+            <div class="input-group"><i class="fas fa-lock"></i><input type="password" id="lPass" placeholder="Password"></div>
+            <button class="btn-main" onclick="doLogin()">SIGN IN</button>
+            <p onclick="showPage('regPage')" style="margin-top:15px; font-size:12px; color:#666;">New Member? <span style="color:var(--gold)">Register</span></p>
+        </div>
+    </div>
+
+    <div id="regPage" class="auth-box hidden">
+        <div class="card">
+            <h2 class="digital-font" style="color:var(--gold); margin-bottom:20px;">REGISTER</h2>
+            <div class="input-group"><i class="fas fa-user"></i><input type="text" id="rName" placeholder="Full Name"></div>
+            <div class="input-group"><i class="fas fa-phone"></i><input type="number" id="rPhone" placeholder="Phone Number"></div>
+            <div class="input-group"><i class="fas fa-lock"></i><input type="password" id="rPass" placeholder="Password"></div>
+            <div class="input-group"><i class="fas fa-user-plus"></i><input type="number" id="rRefer" placeholder="Refer Code (Auto)"></div>
+            <button class="btn-main" onclick="doRegister()">CREATE ACCOUNT</button>
+            <p onclick="showPage('loginPage')" style="margin-top:15px; font-size:12px; color:#666;">Already member? <span style="color:var(--gold)">Login</span></p>
+        </div>
+    </div>
+
+    <div id="mainPage" class="hidden">
+        <div class="header">
+            <div><h4 id="uName">...</h4><p id="uStatus" style="font-size:9px; color:var(--gold);">MEMBERSHIP PANEL</p></div>
+            <i class="fab fa-telegram" style="color:var(--neon); font-size:22px;" onclick="window.open(setts.tg)"></i>
+        </div>
+
+        <div id="homeSec">
+            <div class="bal-card">
+                <p style="font-size:11px; color:#aaa;">CURRENT BALANCE</p>
+                <h1 class="digital-font" style="color:var(--gold); font-size:32px; margin:5px 0;"><span id="uBal">0.00</span> ৳</h1>
+                <div style="display:flex; gap:10px; justify-content:center; margin-top:15px;">
+                    <button class="btn-main" style="width:110px; font-size:11px; height:40px;" onclick="openPop('depoPop')">DEPOSIT</button>
+                    <button class="btn-main" style="width:110px; font-size:11px; height:40px; background:none; border:1px solid var(--gold); color:var(--gold);" onclick="openPop('withPop')">WITHDRAW</button>
+                </div>
+            </div>
+
+            <div class="support-box">
+                <div>
+                    <h5 style="font-size: 13px; color: #fff;">Telegram Support</h5>
+                    <p style="font-size: 10px; color: var(--neon);">Click to Chat with Owner</p>
+                </div>
+                <button onclick="window.open(setts.owner_tg)" class="btn-main" style="width:80px; padding:8px; font-size:10px; background: var(--neon); color: #000; border:none;">SUPPORT</button>
+            </div>
+
+            <div id="vipGrid"></div>
+        </div>
+
+        <div id="taskSec" class="hidden" style="padding-top:10px;">
+            <div class="task-item"><span><i class="fab fa-facebook" style="color:#1877F2"></i> Facebook Task</span><button onclick="window.open(setts.fb)" class="btn-main" style="width:70px; padding:6px; font-size:10px;">GO</button></div>
+            <div class="task-item"><span><i class="fab fa-youtube" style="color:red"></i> YouTube Task</span><button onclick="window.open(setts.yt)" class="btn-main" style="width:70px; padding:6px; font-size:10px;">GO</button></div>
+            <div class="task-item"><span><i class="fab fa-telegram" style="color:#0088cc"></i> Official Channel</span><button onclick="window.open(setts.tg)" class="btn-main" style="width:70px; padding:6px; font-size:10px;">JOIN</button></div>
+        </div>
+
+        <div id="referSec" class="hidden" style="padding:20px;">
+            <div class="bal-card" style="border-bottom:2px solid var(--neon);">
+                <i class="fas fa-users" style="font-size:30px; color:var(--gold); margin-bottom:10px;"></i>
+                <input type="text" id="refLinkInput" readonly style="background:#000; border:1px dashed #444; color:var(--neon); text-align:center; padding:12px; margin-bottom:10px; width:100%; font-size:10px; border-radius:10px;">
+                <button class="btn-main" onclick="copyReferLink()">COPY LINK</button>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item active" id="nH" onclick="nav('home')"><i class="fas fa-home fa-lg"></i><br>Home</div>
+            <div class="nav-item" id="nT" onclick="nav('task')"><i class="fas fa-tasks fa-lg"></i><br>Task</div>
+            <div class="nav-item" id="nR" onclick="nav('refer')"><i class="fas fa-users fa-lg"></i><br>Refer</div>
+            <div class="nav-item" onclick="location.reload()"><i class="fas fa-sign-out-alt fa-lg"></i><br>Logout</div>
+        </div>
+    </div>
+
+    <div id="depoPop" class="overlay hidden">
+        <div class="popup">
+            <h3>DEPOSIT</h3>
+            <select id="dMethod" onchange="updateDepoNum()" style="width:100%; padding:10px; margin:10px 0;"><option value="bkash">Bkash</option><option value="nagad">Nagad</option></select>
+            <p id="targetNum" style="color:var(--gold); background:#000; padding:10px; border:1px dashed #444; margin-bottom:10px;">...</p>
+            <input type="number" id="dAmt" placeholder="Amount" style="width:100%; padding:10px; margin-bottom:10px;">
+            <input type="text" id="dTrx" placeholder="TRX ID" style="width:100%; padding:10px; margin-bottom:10px;">
+            <button class="btn-main" onclick="submitDepo()">SUBMIT</button>
+            <button onclick="closePop()" style="color:red; margin-top:10px; background:none; border:none;">Close</button>
+        </div>
+    </div>
+
+    <div id="withPop" class="overlay hidden">
+        <div class="popup">
+            <h3>WITHDRAW</h3>
+            <p style="font-size:10px; color:#aaa;">Min: 150৳ | Max: 1000৳</p>
+            <select id="wMethod" style="width:100%; padding:10px; margin:10px 0;"><option value="bkash">Bkash</option><option value="nagad">Nagad</option></select>
+            <input type="number" id="wAmt" placeholder="Amount (150-1000)" style="width:100%; padding:10px; margin-bottom:10px;">
+            <input type="number" id="wNum" placeholder="Account Number" style="width:100%; padding:10px; margin-bottom:10px;">
+            <button class="btn-main" onclick="submitWith()">CONFIRM</button>
+            <button onclick="closePop()" style="color:red; margin-top:10px; background:none; border:none;">Close</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script>
+        const firebaseConfig = { apiKey: "AIzaSyDD4yRfcydoS3P0STJRH06PZTs6I9wRHko", databaseURL: "https://vipearnpro-c021c-default-rtdb.firebaseio.com" };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        let uBal=0, myVips={}, userPhone="", setts={};
+        const vips = { 
+            1:{p:300, d:20}, 
+            2:{p:500, d:30}, 
+            3:{p:800, d:40}, 
+            4:{p:1000, d:50}, 
+            5:{p:1300, d:70}, 
+            6:{p:1500, d:90}, 
+            7:{p:1800, d:110}, 
+            8:{p:2500, d:130} 
+        };
+
+        window.addEventListener('load', () => setTimeout(() => { document.getElementById('intro').classList.add('hidden'); showPage('loginPage'); }, 2000));
+
+        db.ref('settings').on('value', s => { setts = s.val() || {}; updateDepoNum(); });
+
+        function showPage(id) {
+            ['regPage','loginPage','mainPage'].forEach(p => document.getElementById(p).classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function renderVips() {
+            const grid = document.getElementById('vipGrid'); grid.innerHTML = "";
+            Object.keys(vips).forEach(k => {
+                const v = vips[k];
+                const lastClaim = (myVips && myVips[k]) ? myVips[k].lastClaim : 0;
+                const now = Date.now();
+                const diff = now - lastClaim;
+                const hoursLeft = Math.max(0, (24 * 60 * 60 * 1000 - diff) / (1000 * 60 * 60));
+
+                let btn = "";
+                if (!myVips || !myVips[k]) {
+                    btn = `<button class="btn-main vip-btn" onclick="buyVip(${k},${v.p})">Buy Now</button>`;
+                } else {
+                    if (diff >= 24 * 60 * 60 * 1000) {
+                        btn = `<button class="btn-main vip-btn" onclick="claimDaily(${k},${v.d})">Claim Daily</button>`;
+                    } else {
+                        btn = `<button class="btn-main vip-btn" style="background:#333; color:#777;" disabled>${hoursLeft.toFixed(1)}h Left</button>`;
+                    }
+                }
+                
+                grid.innerHTML += `
+                <div class="vip-card">
+                    <h4 class="digital-font">VIP ${k}</h4>
+                    <p>Price: ${v.p}৳<br>Daily: ${v.d}৳</p>
+                    ${btn}
+                </div>`;
+            });
+        }
+
+        function doLogin() {
+            const p = document.getElementById('lPhone').value, ps = document.getElementById('lPass').value;
+            db.ref('users/'+p).on('value', s => {
+                const d = s.val();
+                if(d && d.pass == ps) {
+                    userPhone = p; uBal=d.balance; myVips = d.myVips || {};
+                    document.getElementById('uName').innerText = d.name;
+                    document.getElementById('uBal').innerText = uBal.toFixed(2);
+                    document.getElementById('refLinkInput').value = window.location.href + "?ref=" + userPhone;
+                    renderVips(); showPage('mainPage');
+                } else if(d) alert("Wrong password!");
+            });
+        }
+
+        function buyVip(vId, price) {
+            if(uBal >= price) {
+                db.ref('users/'+userPhone).update({
+                    balance: uBal - price,
+                    [`myVips/${vId}`]: { lastClaim: 0, buyDate: Date.now() }
+                }).then(() => alert("VIP " + vId + " Activated!"));
+            } else alert("Low Balance!");
+        }
+
+        function claimDaily(vId, amt) {
+            const now = Date.now();
+            db.ref('users/'+userPhone).update({
+                balance: uBal + amt,
+                [`myVips/${vId}/lastClaim`]: now
+            }).then(() => alert("Daily Reward Claimed for VIP " + vId));
+        }
+
+        function submitWith() {
+            const amt = Number(document.getElementById('wAmt').value);
+            const num = document.getElementById('wNum').value;
+            const method = document.getElementById('wMethod').value;
+            
+            if (amt < 150 || amt > 1000) return alert("Withdrawal range is 150৳ to 1000৳");
+            if (uBal < amt) return alert("Insufficient balance!");
+            if (!num) return alert("Enter number!");
+
+            db.ref('requests/withdrawals').push({user:userPhone, amount:amt, number:num, method:method, status:'Pending'}).then(() => {
+                db.ref('users/'+userPhone).update({balance: uBal - amt});
+                alert("Withdrawal request sent!");
+                closePop();
+            });
+        }
+
+        function submitDepo() {
+            const amt = document.getElementById('dAmt').value, trx = document.getElementById('dTrx').value, m = document.getElementById('dMethod').value;
+            if(!amt || !trx) return alert("Fill all fields!");
+            db.ref('requests/deposits').push({user:userPhone, amount:amt, trx:trx, method:m, status:'Pending'}).then(() => {
+                alert("Deposit request sent!"); closePop();
+            });
+        }
+
+        function doRegister() {
+            const p = document.getElementById('rPhone').value, n = document.getElementById('rName').value, ps = document.getElementById('rPass').value, ref = document.getElementById('rRefer').value;
+            if(!p || !n || !ps) return alert("Fill all!");
+            db.ref('users/'+p).set({ name:n, pass:ps, balance:0, myVips:{}, referredBy: ref || "Direct" }).then(() => {
+                alert("Registered!"); showPage('loginPage');
+            });
+        }
+
+        function updateDepoNum() { document.getElementById('targetNum').innerText = document.getElementById('dMethod').value === 'bkash' ? (setts.bkash || "017xxx") : (setts.nagad || "018xxx"); }
+        function copyReferLink() { const copyText = document.getElementById("refLinkInput"); copyText.select(); document.execCommand("copy"); alert("Copied!"); }
+        function openPop(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closePop() { document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden')); }
+        function nav(t) {
+            ['homeSec','taskSec','referSec'].forEach(s => document.getElementById(s).classList.add('hidden'));
+            ['nH','nT','nR'].forEach(n => document.getElementById(n).classList.remove('active'));
+            document.getElementById(t+'Sec').classList.remove('hidden');
+            document.getElementById('n'+t.charAt(0).toUpperCase()).classList.add('active');
+        }
+    </script>
+</body>
+</html>
